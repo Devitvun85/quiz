@@ -9,9 +9,6 @@ function App() {
   // State
   const [valueDollars, setValueDollars] = useState(15);
 
-
-
-
   // Convert the given value in dollars to a value in euro
   function dollarToEuro(valueInDollars) {
     return valueInDollars * DOLLAR_TO_EURO_RATIO;
@@ -23,8 +20,10 @@ function App() {
   }
   function increasePrice() {
     // TODO Update the value in dollars by increasing it by 5
+    setValueDollars(useState => useState + 5);
 
   }
+
 
   return (
     <main>
@@ -39,8 +38,8 @@ function App() {
 
         <label>Value in Euro</label>
         <input disabled value={dollarToEuro(valueDollars)} />
-        {/* TODO */}
-        <button>Increase Price + 5</button>
+        {/* TODO*/ }
+        <button onClick={increasePrice}>Increase Price + 5</button>
 
       </p>
     </main>
